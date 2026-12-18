@@ -17,7 +17,7 @@ const CONFIG = {
       mensagemProduto: 'Olá, Clayton! Vim pelo site e quero revender Montechã, começando por {produto}.' },
   ],
   // Nome do mascote. Vazio = os textos aparecem sem nome.
-  nomeMascote: 'Zé du Bacon',
+  nomeMascote: 'Zé Dubacon',
 };
 
 const SEM_MOVIMENTO = document.documentElement.classList.contains('sem-movimento');
