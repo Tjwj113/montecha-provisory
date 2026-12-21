@@ -453,11 +453,11 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* ---------- 10. Rodapé ---------- */
 /* Vinho do guia no lugar do preto; a linha rosa separa do bloco vinho "Seja um revendedor" */
 .rodape { background: var(--vinho); color: rgba(247, 239, 232, .88); padding: 22px 0 14px; border-top: 4px solid var(--rosa); }
-/* Quatro colunas: logo, Navegue, Fale conosco e Onde estamos (a 1ª do tamanho da logo, 125px) */
-.rodape-grade { display: grid; grid-template-columns: 125px auto auto auto; justify-content: space-between; gap: 16px 32px; align-items: start; }
+/* Quatro colunas: logo, Navegue, Fale conosco e Onde estamos (a 1ª do tamanho da logo, 160px) */
+.rodape-grade { display: grid; grid-template-columns: 160px auto auto auto; justify-content: space-between; gap: 16px 32px; align-items: start; }
 /* Logo vertical: o guia pede no mínimo 250px; em 2026-11-25, a pedido do cliente, o rodapé ficou
-   com metade do tamanho e a logo com 125px. Para voltar ao guia: 250px aqui e na coluna acima. */
-.rodape .rodape-logo { width: 125px; max-width: none; height: auto; margin: 0; }
+   com metade do tamanho e a logo com 125px; em 2026-12-21 ela subiu para 160px. Para voltar ao guia: 250px aqui e na coluna acima. */
+.rodape .rodape-logo { width: 160px; max-width: none; height: auto; margin: 0; }
 .rodape .rodape-titulo {
   display: flex; align-items: baseline; gap: 10px;
   color: #fff; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
@@ -486,7 +486,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 .rodape .rodape-fim p { font-size: inherit; }
 /* Tablet em pé e celular: blocos um embaixo do outro, no meio; os links do site ficam numa linha só */
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .rodape-grade { grid-template-columns: 1fr; gap: 18px; text-align: center; }
   .rodape .rodape-titulo { justify-content: center; }
   .rodape-lista { align-items: center; }
