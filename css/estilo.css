@@ -367,8 +367,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 .catalogo-topo { margin-bottom: 28px; }
 .catalogo-topo h2 { margin-bottom: .2em; }
-/* Frase de ajuda abaixo do título: uma linha só, letra menor (igual nas duas páginas) */
-.dica { font-size: .95rem; color: var(--texto-suave); margin: 0; }
+/* Frase "Escolha o produto..." da vitrine da página inicial: mesmo tamanho da página de produtos */
+.catalogo-sub { max-width: 52ch; color: var(--texto-suave); font-size: 1.25rem; margin: 0 0 .4em; }
 .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
 .filtro {
   font: inherit; font-family: var(--f-marca); font-weight: 700; font-size: .95rem;
@@ -453,10 +453,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* ---------- 10. Rodapé ---------- */
 /* Vinho do guia no lugar do preto; a linha rosa separa do bloco vinho "Seja um revendedor" */
 .rodape { background: var(--vinho); color: rgba(247, 239, 232, .88); padding: 22px 0 14px; border-top: 4px solid var(--rosa); }
-.rodape-grade { display: grid; grid-template-columns: 125px 1fr;   /* 1ª coluna do tamanho da logo (125px) */ gap: 16px 48px; align-items: start; }
-/* Endereço encostado na margem direita, alinhado à direita */
-.rodape-grade > div:last-child { justify-self: end; text-align: right; }
-.rodape-grade > div:last-child .rodape-titulo { justify-content: flex-end; }
+/* Quatro colunas: logo, Navegue, Fale conosco e Onde estamos (a 1ª do tamanho da logo, 125px) */
+.rodape-grade { display: grid; grid-template-columns: 125px auto auto auto; justify-content: space-between; gap: 16px 32px; align-items: start; }
 /* Logo vertical: o guia pede no mínimo 250px; em 2026-11-25, a pedido do cliente, o rodapé ficou
    com metade do tamanho e a logo com 125px. Para voltar ao guia: 250px aqui e na coluna acima. */
 .rodape .rodape-logo { width: 125px; max-width: none; height: auto; margin: 0; }
@@ -468,9 +466,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .rodape p { margin: 0; font-size: .88rem; line-height: 1.6; }
 
 /* Todas as linhas do rodapé com a mesma altura, para alinhar entre colunas */
-.rodape-endereco { font-style: normal; font-size: .88rem; line-height: 1.6; margin: 0; display: flex; flex-direction: column; align-items: flex-end; }
-/* Celular: área de toque maior nos links do rodapé */
-@media (max-width: 760px), (hover: none) { .rodape-endereco a { display: inline-block; padding-block: 10px; } }
+.rodape-lista { list-style: none; font-style: normal; font-size: .88rem; line-height: 1.6; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+/* Toque: área maior nos links do rodapé */
+@media (max-width: 760px), (hover: none) { .rodape-lista a { display: inline-block; padding-block: 10px; } }
 
 /* Links: sublinhado discreto, que fica forte ao passar o mouse */
 .rodape a {
@@ -478,18 +476,21 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   text-decoration-color: rgba(247, 239, 232, .3); overflow-wrap: anywhere; transition: text-decoration-color .2s, color .2s;
 }
 .rodape a:hover { text-decoration-color: var(--rosa); }
+/* Instagram: só o ícone; a margem negativa alinha o desenho com o texto, sem perder a área de toque */
+.rodape .rodape-instagram { display: inline-flex; padding: 9px; margin: -3px -9px -9px; transition: color .2s; }
+.rodape .rodape-instagram:hover { color: var(--rosa-claro); }
 /* Linha final: direitos à esquerda, crédito de quem fez o site à direita; respiro x abaixo da logo */
 .rodape-fim {
   display: flex; justify-content: space-between; align-items: baseline; gap: 6px 24px; flex-wrap: wrap;
   margin-top: 24px; padding-top: 12px; border-top: 1px solid rgba(206, 42, 78, .55); font-size: .82rem; opacity: .8;
 }
 .rodape .rodape-fim p { font-size: inherit; }
-@media (max-width: 600px) {
-  .rodape-grade { grid-template-columns: 1fr; gap: 14px; }
-  .rodape-grade > div:first-child { text-align: center; }        /* logo no meio */
-  .rodape-grade > div:last-child { justify-self: center; text-align: center; }   /* endereço no meio */
-  .rodape-grade > div:last-child .rodape-titulo { justify-content: center; }
-  .rodape-endereco { align-items: center; }
+/* Tablet em pé e celular: blocos um embaixo do outro, no meio; os links do site ficam numa linha só */
+@media (max-width: 760px) {
+  .rodape-grade { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+  .rodape .rodape-titulo { justify-content: center; }
+  .rodape-lista { align-items: center; }
+  .rodape-links { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
   .rodape-fim { justify-content: center; text-align: center; }
   .rodape .rodape-logo { margin-inline: auto; }
   .rodape { padding-bottom: 96px; }   /* o botão flutuante "Pedidos" não cobre o fim do rodapé */
@@ -515,6 +516,27 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 600px) {
   .whats-flutuante { padding: 6px; border-radius: 22px; }
   .whats-flutuante > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+/* ---------- "Pular animação" (discreto, logo acima do botão "Pedidos") ---------- */
+.pular-animacao {
+  position: fixed; right: 18px; bottom: 102px; z-index: 55;
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(30, 21, 23, .55); color: rgba(247, 239, 232, .9);
+  font-size: .82rem; line-height: 1.2; text-decoration: none;
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s, visibility .3s, background-color .2s, color .2s;
+}
+.pular-animacao::before { content: ""; position: absolute; inset: -7px 0; }   /* área de toque maior que o desenho */
+.pular-animacao.visivel { opacity: 1; visibility: visible; }
+.pular-animacao:hover { background: rgba(30, 21, 23, .85); color: #fff; }
+.pular-animacao:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sem-movimento .pular-animacao { display: none; }
+/* Some enquanto a escolha do vendedor ou a gaveta do menu estão abertas */
+html:has(.whats-flutuante.aberto) .pular-animacao, html:has(.menu.aberto) .pular-animacao { opacity: 0; visibility: hidden; }
+@media (max-width: 600px) {
+  .pular-animacao { bottom: 98px; }
+  .etapa { bottom: max(11svh, 146px); }   /* o texto das etapas fica acima do "Pular animação" */
 }
 
 /* Símbolo do WhatsApp ao lado dos números */
@@ -575,8 +597,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* ---------- Página de produtos ---------- */
 .pagina-topo { padding: calc(var(--menu-topo) + var(--menu-alt) + 32px) 0 8px; }
 .pagina-topo h1 { font-size: clamp(2.4rem, 5.2vw, 4.2rem); font-weight: 700; margin-bottom: 0; }
-.pagina-topo p { max-width: 52ch; color: var(--texto-suave); font-size: 1.1rem; margin-bottom: .4em; }
-.pagina-topo .dica { font-size: .95rem; max-width: none; }
+.pagina-topo p { max-width: none; color: var(--texto-suave); font-size: 1.25rem; margin-bottom: .4em; text-transform: uppercase; }
 .catalogo.catalogo-pagina { margin-top: 0; border-radius: 0; box-shadow: none; padding-top: 36px; min-height: 0; display: block; }
 .menu-links a[aria-current="page"] { color: var(--rosa); }
 

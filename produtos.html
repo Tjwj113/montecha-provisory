@@ -27,7 +27,7 @@
 <!-- Fontes do Guia de Marca (KitRounded e Helvetica Neue), licenciadas pelo Adobe Fonts -->
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/pif5azx.css">
-<link rel="stylesheet" href="css/estilo.css?v=20261218b">
+<link rel="stylesheet" href="css/estilo.css?v=20261221f">
 <script>
   document.documentElement.classList.add(
     matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]sem-movimento/.test(location.search)
@@ -66,7 +66,6 @@
       <span class="chamada">Linha completa</span>
       <h1>Produtos Montechã</h1>
       <p>Escolha o produto e fale direto com a nossa equipe comercial.</p>
-      <p class="dica">Toque ou passe o mouse na foto para ver o produto fora da embalagem.</p>
     </div>
   </section>
 
@@ -100,10 +99,10 @@
           </li>
           <li class="revelar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-            <div><strong>Sempre igual</strong><p>Mesmo sabor e textura em todo lote.</p></div>
+            <div><strong>Sempre igual</strong><p>Mesmo sabor, textura e qualidade em todo lote.</p></div>
           </li>
         </ul>
-        <a class="botao botao-principal motivos-botao" href="#revenda">Quero revender</a>
+        <a class="botao botao-principal motivos-botao" data-vendedor="1" data-whats="Olá, Clayton! Vim pelo site e quero ser revendedor Montechã." href="https://wa.me/5537991690232?text=Ol%C3%A1%2C%20Clayton!%20Vim%20pelo%20site%20e%20quero%20ser%20revendedor%20Montech%C3%A3." target="_blank" rel="noopener">Quero revender</a>
       </div>
     </div>
   </section>
@@ -144,21 +143,36 @@
       <div>
         <img class="rodape-logo" src="img/logo-branca.webp" alt="Montechã Alimentos" width="250" height="171" loading="lazy">
       </div>
+      <nav aria-label="Rodapé">
+        <p class="rodape-titulo">Navegue</p>
+        <ul class="rodape-lista rodape-links">
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="index.html#como-fazemos">Como fazemos</a></li>
+          <li><a href="#revenda">Quero revender</a></li>
+        </ul>
+      </nav>
       <div>
-        <p class="rodape-titulo">Endereço</p>
-        <address class="rodape-endereco">
+        <p class="rodape-titulo">Fale conosco</p>
+        <ul class="rodape-lista">
+          <li><a href="tel:+553732365768">(37) 3236-5768</a></li>
+          <li><a class="rodape-instagram" href="https://www.instagram.com/montecha.alimentos" target="_blank" rel="noopener" aria-label="Instagram da Montechã: @montecha.alimentos">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Onde estamos</p>
+        <address class="rodape-lista">
           <span>Rua Zé do Benvindo, 115 – União</span>
           <span>Pará de Minas – MG, 35660-732</span>
           <a href="https://maps.app.goo.gl/DGxeiR85dbdUopiB8" target="_blank" rel="noopener">Ver no Google Maps</a>
-          <!-- Telefone institucional: tirar o comentário e colocar o número quando estiver definido
-          <a href="tel:+5537000000000">(37) 0000-0000</a> -->
-          <!-- CNPJ: tirar o comentário e colocar o número quando estiver confirmado
-          <span>CNPJ 00.000.000/0000-00</span> -->
         </address>
       </div>
     </div>
     <div class="rodape-fim">
       <p>© 2026 Montechã Alimentos.</p>
+      <!-- CNPJ: tirar o comentário e colocar o número quando estiver confirmado
+      <p>CNPJ 00.000.000/0000-00</p> -->
       <p>Site feito por Prismah</p>
     </div>
   </div>

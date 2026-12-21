@@ -12,6 +12,7 @@
   // A pasta frames-v só tem os arquivos ímpares (frame_0001, 0003...), que são os únicos usados com PASSO = 2.
   // frames (computador): vídeo novo do Gemini, mascote de uniforme branco. A logo da camisa (deformada pela IA)
   // foi trocada pela oficial nos frames 34-59 e 91-159 (script docs/revisao-logo-animacao/fix_logo_camisa.py).
+  // Nos frames 91-106 (luva virando mascote) a logo entrava cedo e ficava na luva: agora só aparece com a camisa (fix_logo_luva.py).
   // frames-v (celular): ainda o vídeo antigo; a logo do avental foi trocada nos frames 31-45 / 115-143 (fix_logo.py).
   const CELULAR = innerWidth < 768;
   const PASTA = CELULAR ? 'frames-v' : 'frames';
@@ -188,6 +189,23 @@
     onEnter: () => etapas.forEach(el => el.style.visibility = 'hidden'),
     onLeaveBack: () => etapas.forEach(el => el.style.visibility = ''),
   });
+
+  // Botão "Pular animação": aparece quando a animação ocupa a tela e some quando o catálogo começa a subir
+  const pular = document.querySelector('.pular-animacao');
+  const produtos = document.getElementById('produtos');
+  if (pular && produtos) {
+    ScrollTrigger.create({
+      trigger: '.historia', start: 'top 40%', endTrigger: produtos, end: 'top 85%',
+      toggleClass: { targets: pular, className: 'visivel' },
+    });
+    pular.addEventListener('click', e => {
+      e.preventDefault();
+      produtos.scrollIntoView({ block: 'start', behavior: 'instant' });   // pulo direto: a rolagem suave passaria pela animação
+      produtos.tabIndex = -1;                                             // o teclado continua a partir do catálogo
+      produtos.style.outline = 'none';
+      produtos.focus({ preventScroll: true });
+    });
+  }
   } catch (erro) {
     modoSemAnimacao(erro);
   }
