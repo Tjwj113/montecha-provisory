@@ -342,7 +342,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s;
 }
 .etapa.ativa { opacity: 1; transform: none; }
-.etapa-num { display: block; font-weight: 700; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--crosta-clara); margin-bottom: 16px; }
+/* Etiqueta escura atrás do "Etapa 1 de 5": lê bem mesmo na frente do uniforme claro do mascote */
+.etapa-num {
+  display: block; width: fit-content; margin-bottom: 14px;
+  padding: calc(6.5px + var(--kit-desce)) 12px calc(5.5px - var(--kit-desce)); border-radius: 999px;
+  background: rgba(30, 21, 23, .8); color: #FFD3A3;
+  font-weight: 700; font-size: .8rem; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase;
+  font-variant-numeric: lining-nums;   /* números na mesma linha das letras (o padrão da fonte é "caído") */
+}
 .ilustrativo {
   position: absolute; z-index: 2; right: max(20px, 4vw); bottom: 3svh;
   font-size: .78rem; font-weight: 700; letter-spacing: .06em; color: rgba(247, 239, 232, .7);
