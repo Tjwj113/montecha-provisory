@@ -107,18 +107,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 .botao:hover { transform: translateY(-1px); }
 .botao svg { width: 1.2em; height: 1.2em; flex: none; }
-.botao-principal {                           /* texto ≥ 19px em negrito: contraste ok */
-  background: var(--rosa); color: #fff;
-  font-size: 1.2rem; padding: calc(16px + var(--kit-desce)) 28px calc(16px - var(--kit-desce));
-  box-shadow: 0 10px 24px -10px rgba(206, 42, 78, .7);
-}
-.botao-principal:hover { background: var(--rosa-escuro); }
 .botao-vinho { background: var(--vinho); color: #fff; font-size: 1rem; padding: calc(12px + var(--kit-desce)) 20px calc(12px - var(--kit-desce)); }
 .botao-vinho:hover { background: var(--vinho-escuro); }
-.botao-contorno { background: transparent; color: var(--vinho); border: 2px solid rgba(107, 38, 59, .35); font-size: 1rem; padding: calc(10px + var(--kit-desce)) 18px calc(10px - var(--kit-desce)); }
-.botao-contorno:hover { border-color: var(--vinho); }
-/* Celular: o botão rosa fica do mesmo tamanho do creme, para "Pedir tabela no WhatsApp" caber em 1 linha */
-@media (max-width: 420px) { .botao { text-align: center; } .botao-principal { font-size: 1.05rem; padding: calc(14px + var(--kit-desce)) 24px calc(14px - var(--kit-desce)); } }
+@media (max-width: 420px) { .botao { text-align: center; } }
 
 /* ---------- Menu ----------
    Regras do Guia de Marca (docs/Marca):
@@ -406,41 +397,25 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .produto:hover .aberto { opacity: 1; transform: none; }
   .produto:hover .embalagem:not(:last-child) { opacity: 0; }   /* só some se houver a foto "aberto" depois dela (a calabresa não tem) */
 }
-.ver-aberto {
-  position: absolute; left: 12px; bottom: 12px;
-  font: inherit; font-family: var(--f-marca); font-size: .78rem; font-weight: 700; letter-spacing: .04em;
-  background: rgba(255, 255, 255, .92); color: var(--vinho);
-  border: 0; border-radius: 999px; padding: calc(7px + var(--kit-desce)) 12px calc(7px - var(--kit-desce)); cursor: pointer;
-}
-/* Telas de toque: botão com 44px de altura (tamanho mínimo confortável para o dedo) */
-@media (hover: none) { .ver-aberto { min-height: 44px; padding-inline: 16px; } }
-.produto-foto:has(.ver-aberto) { cursor: pointer; }   /* a foto inteira também troca a imagem */
+/* Botão invisível por cima da foto: troca a imagem no toque e no teclado */
+.ver-aberto { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.ver-aberto:focus-visible { outline: 3px solid var(--vinho); outline-offset: -6px; }
 .produto-corpo { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
 .produto-familia { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--crosta-texto); margin-bottom: 6px; }
 .produto h3 { margin-bottom: 8px; }
 /* Em fileira, o nome ocupa sempre 2 linhas de altura: descrição e tamanhos ficam alinhados entre cartões */
 @media (min-width: 601px) { .produto h3 { min-height: 2.1em; } }
 .produto-desc { font-size: .95rem; color: var(--texto-suave); margin-bottom: 14px; }
-.formatos { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 18px; }
+.formatos { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: auto 0 0; }
 .formatos li { white-space: nowrap; font-size: .82rem; font-weight: 700; color: var(--crosta-texto); border: 1.5px solid rgba(184, 105, 46, .45); border-radius: 999px; padding: 3px 10px; }
-.produto .botao-vinho { margin-top: auto; width: 100%; }
-
-/* ---------- 6 e 8. Seções com foto + texto ---------- */
-.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-.dupla-foto { margin: 0; border-radius: 32px; overflow: hidden; box-shadow: var(--sombra); }
-.dupla-foto img { width: 100%; height: auto; }
-@media (max-width: 860px) { .dupla { grid-template-columns: 1fr; } }
-
-/* Lista compacta (pedido do cliente): ícones e textos menores, menos espaço entre itens */
-.motivos { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
-.motivos li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: center; }
-.motivos svg { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--rosa-claro); color: var(--vinho); }
-.motivos strong { display: block; font-family: var(--f-marca); font-size: 1.08rem; color: var(--vinho); line-height: 1.2; margin-bottom: 1px; }
-.motivos p { margin: 0; color: var(--texto-suave); font-size: .95rem; line-height: 1.45; }
-.motivos-botao { margin-top: 26px; }
-
-/* Na página de produtos, a seção "Por que revender" fica no fundo creme mais escuro (no lugar de "Para quem vendemos") */
-.por-que { background: var(--creme-2); }
+/* Cartões da mesma fileira dividem as mesmas linhas (foto, família, nome, descrição, formatos):
+   tudo fica alinhado e a caixa só tem a altura que o texto precisa */
+@supports (grid-template-rows: subgrid) {
+  .grade-produtos { row-gap: 0; margin-bottom: -22px; }
+  .produto { display: grid; grid-template-rows: subgrid; grid-row: span 5; margin-bottom: 22px; }
+  .produto-corpo { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-items: start; }
+  .produto h3 { min-height: 0; }
+}
 
 /* ---------- 9. Perguntas ---------- */
 .perguntas .conteiner { max-width: 820px; }
@@ -604,38 +579,53 @@ html:has(.whats-flutuante.aberto) .pular-animacao, html:has(.menu.aberto) .pular
 /* ---------- Página de produtos ---------- */
 .pagina-topo { padding: calc(var(--menu-topo) + var(--menu-alt) + 32px) 0 8px; }
 .pagina-topo h1 { font-size: clamp(2.4rem, 5.2vw, 4.2rem); font-weight: 700; margin-bottom: 0; }
-.pagina-topo p { max-width: none; color: var(--texto-suave); font-size: 1.25rem; margin-bottom: .4em; text-transform: uppercase; }
+.pagina-topo p { max-width: none; color: var(--texto-suave); font-size: 1.25rem; margin-bottom: .4em; }
 .catalogo.catalogo-pagina { margin-top: 0; border-radius: 0; box-shadow: none; padding-top: 36px; min-height: 0; display: block; }
 
 /* Seja revendedor */
 .revenda { background: var(--vinho); color: var(--creme); }
-.revenda-grade { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+/* Título e textos em cima; foto e cartão do Clayton embaixo, com a mesma altura */
+.revenda-grade {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(32px, 4vw, 56px);
+  grid-template-areas: "titulo texto" "foto cartao";
+}
+.revenda-titulo { grid-area: titulo; }
+.revenda-titulo h2 { margin-bottom: 0; }
+.revenda-texto { grid-area: texto; align-self: end; }
+.revenda-foto { grid-area: foto; position: relative; margin: 0; border-radius: 28px; overflow: hidden; }
+/* Lado a lado, quem manda na altura é o cartão: a foto fica exatamente do tamanho dele */
+.revenda-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.revenda :focus-visible { outline-color: var(--rosa-claro); }   /* o rosa padrão some no vinho */
 .revenda .chamada { color: var(--rosa-claro); }
 .revenda h2 { color: #fff; }
-.revenda p { color: rgba(247, 239, 232, .88); max-width: 46ch; }
-.revenda-lista { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+.revenda p { color: rgba(247, 239, 232, .88); max-width: 46ch; font-size: 1.25rem; margin-bottom: 0; }
+.revenda-lista { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
 .revenda-lista li { display: flex; gap: 12px; align-items: center; font-weight: 700; }
 .revenda-lista svg { width: 22px; height: 22px; flex: none; color: var(--rosa-claro); }
 .cartao-responsavel {
+  grid-area: cartao; display: flex; flex-direction: column; justify-content: center; min-height: 300px;
   background: rgba(247, 239, 232, .07); border: 1px solid rgba(247, 239, 232, .18);
   border-radius: 28px; padding: clamp(24px, 3vw, 32px);
 }
 .cartao-responsavel-topo { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .cartao-responsavel strong { display: block; font-family: var(--f-marca); font-size: 1.7rem; color: #fff; line-height: 1.1; }
 .cartao-responsavel-topo span span { font-size: .9rem; color: var(--rosa-claro); font-weight: 700; }
-.cartao-responsavel dl { display: grid; grid-template-columns: 5.5rem 1fr; gap: 6px 0; margin: 0 0 22px; }
-.cartao-responsavel dt { color: rgba(247, 239, 232, .78); font-size: .9rem; }
-.cartao-responsavel dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
-.cartao-responsavel dd a { color: #fff; text-decoration-color: rgba(247, 239, 232, .35); text-underline-offset: 4px; }
-.cartao-responsavel-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
-.revenda .botao-contorno { color: var(--creme); border-color: rgba(247, 239, 232, .4); }
-.revenda .botao-contorno:hover { border-color: var(--creme); }
-@media (max-width: 860px) { .revenda-grade { grid-template-columns: 1fr; } }
-/* Celular: rótulo em cima do valor, para o e-mail caber inteiro na linha */
-@media (max-width: 520px) {
-  .cartao-responsavel dl { grid-template-columns: 1fr; gap: 0; }
-  .cartao-responsavel dd { margin-bottom: 6px; }
-  .cartao-responsavel dd a { display: inline-block; padding-block: 6px; }   /* área de toque maior */
+.cartao-responsavel-contatos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cartao-responsavel-contatos a { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: #fff; font-weight: 700; text-decoration: none; }
+.cartao-responsavel-contatos span { overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: rgba(247, 239, 232, .35); text-underline-offset: 4px; }
+.cartao-responsavel-contatos a:hover span { text-decoration-color: currentColor; }
+.cartao-responsavel-contatos svg { width: 26px; height: 26px; flex: none; color: var(--rosa-claro); }
+@media (max-width: 860px) {
+  .revenda-grade { grid-template-columns: 1fr; grid-template-areas: "titulo" "texto" "foto" "cartao"; gap: 28px; }
+  .revenda-foto img { position: static; height: auto; }
+  .cartao-responsavel { min-height: 0; }
+}
+/* Computador: texto maior no cartão */
+@media (min-width: 1100px) {
+  .cartao-responsavel { padding: 40px; }
+  .cartao-responsavel strong { font-size: 2.2rem; }
+  .cartao-responsavel-topo span span { font-size: 1.05rem; }
+  .cartao-responsavel-contatos { font-size: 1.2rem; }
 }
 
 /* ---------- Entrada suave dos blocos ---------- */

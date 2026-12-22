@@ -5,18 +5,18 @@
    ========================================================== */
 
 const FAMILIAS = {
-  peca:      'Bacon em peça',
+  peca:      'Bacon em pedaço',
   fatiados:  'Fatiados e cubos',
   embutidos: 'Embutidos',
   cozidos:   'Cozidos',
 };
 
 const PRODUTOS = [
-  { nome: 'Bacon Manta', familia: 'peca', foto: 'bacon-manta', formatos: ['Peça'],
+  { nome: 'Bacon Manta', familia: 'peca', foto: 'bacon-manta', formatos: ['Pedaço'],
     desc: 'Bacon defumado em manta inteira, para fatiar do jeito que o seu cliente preferir.' },
-  { nome: 'Bacon de Paleta Cozida', familia: 'peca', foto: 'bacon-paleta-peca', formatos: ['Peça'],
-    desc: 'Paleta suína cozida e defumada, em peça.' },
-  { nome: 'Bacon Triângulo', familia: 'peca', foto: 'bacon-triangulo', formatos: ['Peça'],
+  { nome: 'Bacon de Paleta Cozida', familia: 'peca', foto: 'bacon-paleta-peca', formatos: ['Pedaço'],
+    desc: 'Paleta suína cozida e defumada, em pedaço.' },
+  { nome: 'Bacon Triângulo', familia: 'peca', foto: 'bacon-triangulo', formatos: ['Pedaço'],
     desc: 'Corte triangular defumado, muito usado em feijão, tropeiro e caldos.' },
   { nome: 'Bacon em Cubos', familia: 'fatiados', foto: 'bacon-cubos-200g', formatos: ['200 g'],
     desc: 'Pronto para usar, direto na panela. Tamanho ideal para a gôndola.' },
@@ -29,7 +29,7 @@ const PRODUTOS = [
   { nome: 'Linguiça Tipo Calabresa', familia: 'embutidos', foto: 'calabresa', semAberto: true, formatos: ['2,5 kg'],
     desc: 'Cozida e defumada. Clássica na pizza, no lanche e no petisco.' },
   { nome: 'Salaminho Maria Rosa', familia: 'embutidos', foto: 'salaminho', formatos: ['1 kg a vácuo', '5 kg a granel'],
-    desc: 'Embutido cozido estilo calabresa, em peça longa enrolada.' },
+    desc: 'Embutido cozido estilo calabresa, em pedaço longo enrolado.' },
   { nome: 'Carne Suína Temperada em Cubos', familia: 'cozidos', foto: 'carne-suina-cubos-1kg', formatos: ['1 kg'],
     desc: 'Carne suína sem osso, temperada e cozida, com sabor defumado.' },
 ];
@@ -50,29 +50,26 @@ const PRODUTOS = [
         <img class="embalagem" src="img/produtos/${p.foto}-embalagem.webp" alt="Embalagem: ${p.nome}" width="640" height="800" loading="lazy">
         ${p.semAberto ? '' : `
         <img class="aberto" src="img/produtos/${p.foto}-aberto.webp" alt="${p.nome} fora da embalagem" width="640" height="800" loading="lazy">
-        <button class="ver-aberto" type="button" aria-pressed="false">Ver produto</button>`}
+        <button class="ver-aberto" type="button" aria-pressed="false" aria-label="Ver ${p.nome} fora da embalagem"></button>`}
       </figure>
       <div class="produto-corpo">
         <span class="produto-familia">${FAMILIAS[p.familia]}</span>
         <h3>${p.nome}</h3>
         <p class="produto-desc">${p.desc}</p>
         <ul class="formatos" aria-label="Formatos disponíveis">${p.formatos.map(f => `<li>${f}</li>`).join('')}</ul>
-        <a class="botao botao-vinho" data-produto="${p.nome}" data-whats="Olá! Vim pelo site e quero a tabela do produto ${p.nome}." href="https://wa.me/${CONFIG.vendedores[0].numero}" target="_blank" rel="noopener">Pedir este produto</a>
       </div>
     </article>`).join('');
 
-  // Botão "Ver produto" (para toque e teclado; no mouse a troca é ao passar por cima)
-  // Tocar em qualquer parte da foto também troca (o texto do topo da página diz "toque na foto")
+  // Tocar na foto troca entre a embalagem e o produto aberto (no mouse, a troca é ao passar por cima).
+  // O botão .ver-aberto é invisível e cobre a foto inteira: serve para o toque e o teclado.
   grade.addEventListener('click', e => {
     const foto = e.target.closest('.produto-foto');
     const botao = foto && foto.querySelector('.ver-aberto');
     if (!botao) return;
     const mostrando = foto.classList.toggle('mostrar');
     botao.setAttribute('aria-pressed', mostrando);
-    botao.textContent = mostrando ? 'Ver embalagem' : 'Ver produto';
   });
 
-  ligarWhats(grade);
   observarRevelar(grade);
 
   // Filtros (só na página de produtos)
