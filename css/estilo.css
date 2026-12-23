@@ -320,7 +320,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .defumador-intro .chamada { color: var(--crosta-clara); font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: .16em; margin-bottom: 16px; }
 .defumador-intro h2 { color: #fff; font-size: clamp(1.75rem, 3.4vw, 2.6rem); }
 .defumador-intro p { color: rgba(247, 239, 232, .8); max-width: 48ch; margin-inline: auto; }
-.historia { height: 1300vh; position: relative; }   /* mais altura = animação mais lenta */
+.historia { height: 1350vh; position: relative; }   /* mais altura = animação mais lenta */
 .fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }  /* svh: não fica atrás da barra do navegador no celular */
 .fixo canvas { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 40%; }
 .fixo::after {                                     /* sombra embaixo para o texto aparecer */

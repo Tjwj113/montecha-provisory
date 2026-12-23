@@ -7,17 +7,20 @@
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const etapas = document.querySelectorAll('.etapa');
-  const TOTAL = 240;
   // Os dois usam o mesmo vídeo do Gemini (mascote de uniforme branco), com a logo oficial aplicada na camisa.
   // frames (computador): horizontal, 1920x1080.
-  // frames-v (celular): recorte vertical 720x1280 que acompanha o mascote, só 1 a cada 2 quadros (arquivos ímpares) para gastar menos memória.
-  // Para refazer: docs/revisao-logo-animacao/celular (limpa.py mede o movimento da camisa, final.py gera os quadros).
+  // frames-v (celular): recorte vertical 720x1280 que acompanha o mascote, com menos quadros para pesar menos.
+  // Onde o movimento é rápido há quadros criados entre dois do vídeo: frame_0080-50 fica no meio do 80 e do 81.
+  // Para refazer: docs/revisao-logo-animacao/celular (limpa.py mede o movimento da camisa, final.py gera os quadros,
+  // intermediarios.py e final_meios.py geram os do meio).
   const CELULAR = innerWidth < 768;
   const PASTA = CELULAR ? 'frames-v' : 'frames';
-  const PASSO = CELULAR ? 2 : 1;
   if (CELULAR) { canvas.width = 720; canvas.height = 1280; } else { canvas.width = 1920; canvas.height = 1080; }
   const K = Math.max(canvas.width, canvas.height) / 1280;   // escala dos cantos e sombras do efeito
-  const arquivo = (i, pasta = PASTA) => `${pasta}/frame_${String(i + 1).padStart(4, '0')}.webp`;
+  const arquivo = (n, pasta = PASTA) => {        // n = número do quadro, a partir de 0; com decimais nos quadros do meio
+    const i = Math.floor(n + 0.001), meio = Math.round((n - i) * 100);
+    return `${pasta}/frame_${String(i + 1).padStart(4, '0')}${meio ? '-' + meio : ''}.webp`;
+  };
   // Os textos das etapas trocam em frames diferentes em cada vídeo (data-ini/data-fim ou data-ini-m/data-fim-m)
   const faixa = el => CELULAR ? [+el.dataset.iniM, +el.dataset.fimM] : [+el.dataset.ini, +el.dataset.fim];
 
@@ -55,17 +58,20 @@
 
   // ---- AJUSTES — mexa aqui ----
   //  "dur" = quanto de scroll a cena ocupa (1 = normal)
+  //  "partes" = trechos do vídeo: [primeiro quadro, último quadro, passo]. Passo menor = mais quadros = mais fluido.
+  //  A imagem muda mais ou menos o mesmo tanto a cada quadro da lista: passo curto no movimento rápido, longo no lento.
+  //  Só use passo quebrado (1/2 ou 1/3) onde os arquivos do meio existem na pasta.
   // Os vídeos têm transições próprias entre as cenas; esses trechos ficam de fora e entra o efeito do site.
   const cenas = CELULAR ? [
-    { ini: 0,   fim: 46,  dur: 1 },    // mascote pendurando o bacon
-    { ini: 60,  fim: 94,  dur: 1 },    // lenha no defumador
-    { ini: 106, fim: 142, dur: 1 },    // fumaça
-    { ini: 156, fim: 238, dur: 1.7 },  // fatiadora → embalagens (a câmera desliza do fatiado para a peça)
+    { dur: 0.95, partes: [[0, 22, 2], [22, 38, 1], [38, 46, 2]] },                       // mascote pendurando o bacon
+    { dur: 1.35, partes: [[60, 78, 1], [78, 88, 1 / 2], [88, 94, 1]] },                  // lenha no defumador
+    { dur: 1.1,  partes: [[106, 142, 1]] },                                              // fumaça
+    { dur: 1.8,  partes: [[155, 192, 1], [192, 238, 2]] },                               // fatiadora → embalagens (a câmera desliza do fatiado para a peça)
   ] : [
-    { ini: 0,   fim: 47,  dur: 1 },    // mascote de uniforme branco pendurando o bacon
-    { ini: 60,  fim: 94,  dur: 1 },    // lenha no defumador
-    { ini: 106, fim: 142, dur: 1 },    // fumaça
-    { ini: 155, fim: 239, dur: 1.7 },  // fatiadora → embalagens (o vídeo já tem transição própria aqui)
+    { dur: 0.95, partes: [[0, 47, 1]] },                                                 // mascote de uniforme branco pendurando o bacon
+    { dur: 1.35, partes: [[60, 62, 1 / 2], [62, 70, 1], [70, 78, 1 / 2], [78, 88, 1 / 3], [88, 93, 1 / 2], [93, 94, 1]] },   // lenha no defumador
+    { dur: 1.1,  partes: [[106, 124, 1], [124, 142, 1 / 2]] },                           // fumaça
+    { dur: 1.8,  partes: [[155, 177, 1 / 2], [177, 178, 1], [178, 192, 1 / 2], [192, 238, 2], [238, 239, 1]] },   // fatiadora → embalagens (o vídeo já tem transição própria aqui)
   ];
   const PAUSA = 0.3;        // respiro no fim da cena, antes do efeito
   const TRANSICAO = 0.6;    // duração do efeito de troca de cena
@@ -74,40 +80,65 @@
   // ---- Carregamento dos frames ----
   // Só começa a baixar quando a seção está chegando perto da tela.
   // Os quadros das trocas de cena do vídeo nunca aparecem: não são baixados.
-  const ordem = [];                              // números dos quadros que aparecem, em sequência
-  for (let i = 0; i < TOTAL; i += PASSO) if (cenas.some(c => i >= c.ini && i <= c.fim)) ordem.push(i);
-  const posicao = new Map(ordem.map((n, k) => [n, k]));
+  // Daqui para baixo, "k" é a posição na lista (ordem) e "n" é o número do quadro no vídeo.
+  const ordem = [], cenaDe = [];                 // quadros que aparecem, em sequência, e a cena de cada um
+  cenas.forEach((c, i) => {
+    c.ini = ordem.length;
+    c.partes.forEach(([de, ate, passo]) => {
+      for (let j = 0, total = Math.round((ate - de) / passo); j < total; j++) ordem.push(de + j * passo);
+    });
+    c.fim = ordem.push(c.partes[c.partes.length - 1][1]) - 1;
+    while (cenaDe.length < ordem.length) cenaDe.push(i);
+  });
 
   // Abrir uma imagem grande na hora de mostrar faz a animação engasgar. Por isso os arquivos ficam
   // guardados fechados e só os quadros vizinhos do atual ficam abertos, prontos para desenhar.
   // Celular deitado usa os quadros grandes do computador: abre menos de cada vez, para poupar memória.
   const DEITADO = !CELULAR && innerHeight < 500;
   const ATRAS = DEITADO ? 3 : 6, FRENTE = DEITADO ? 6 : 12, FOLGA = DEITADO ? 1 : 4;
-  const cenaDe = ordem.map(n => cenas.findIndex(c => n >= c.ini && n <= c.fim));
-  const primeiros = new Set(cenas.map(c => posicao.get(c.ini)));   // o 1º quadro de cada cena fica sempre aberto (reserva)
+  const primeiros = new Set(cenas.map(c => c.ini));   // o 1º quadro de cada cena fica sempre aberto (reserva)
   const emUso = new Set();                                         // quadros que estão na tela agora: não fecham
   const arquivos = [], abertos = [], abrindo = new Set();
-  let centro = 0, sentido = 1;
+  // No máximo 4 imagens abrindo ao mesmo tempo. Na rolagem rápida, abre 1 a cada "pulo" quadros:
+  // tentar abrir todos deixaria o navegador atrasado e a animação parada. O "pulo" se ajusta ao aparelho,
+  // pelo tempo que ele leva para abrir uma imagem ("custo").
+  const AO_MESMO_TEMPO = 4;
+  let centro = 0, sentido = 1, ritmo = 0, pulo = 1, custo = 40, ultimaVez = 0;   // ritmo = quadros da lista a cada 1/60 s; custo em ms
+  let outra = -1;                                // na troca de cena: o quadro da outra cena que também está na tela
   const naJanela = (k, folga = 0) => {
     const d = (k - centro) * sentido;
-    return primeiros.has(k) || emUso.has(k) || (d >= -ATRAS - folga && d <= FRENTE + folga);
+    return primeiros.has(k) || emUso.has(k) || k === outra || (d >= -ATRAS - folga && d <= FRENTE * pulo + folga);
   };
   const fechar = k => { if (abertos[k].close) { abertos[k].close(); delete abertos[k]; } };
   function abrir(k) {
     if (abertos[k] || abrindo.has(k) || !arquivos[k]) return;
     abrindo.add(k);
+    const inicio = performance.now();
     createImageBitmap(arquivos[k]).then(img => {
+      custo = custo * 0.8 + 0.2 * Math.min(300, performance.now() - inicio);
       abertos[k] = img;
       if (!naJanela(k, FOLGA)) fechar(k); else redesenhar();
-    }, () => { delete arquivos[k]; comoImagem(k); }).finally(() => abrindo.delete(k));
+    }, () => { delete arquivos[k]; comoImagem(k); }).finally(() => { abrindo.delete(k); encher(); });
   }
-  function moverJanela(k) {
-    if (k !== centro) { sentido = k > centro ? 1 : -1; centro = k; }
-    for (let d = 0; d <= FRENTE; d++) {
-      abrir(k + d * sentido);
-      if (d <= ATRAS) abrir(k - d * sentido);
+  function encher() {                            // abre o que falta, do mais urgente para o menos
+    const fila = [...primeiros, outra], base = Math.round(centro / pulo) * pulo;
+    for (let d = pulo > 1 ? 1 : 0; d <= FRENTE; d++) {
+      fila.push(base + d * pulo * sentido);
+      if (pulo === 1 && d <= ATRAS) fila.push(base - d * sentido);
     }
+    for (const k of fila) { if (abrindo.size >= AO_MESMO_TEMPO) return; abrir(k); }
+  }
+  function moverJanela(k, tambem) {
+    outra = tambem;
+    const agora = performance.now(), tempo = agora - ultimaVez, andou = Math.abs(k - centro);
+    if (andou || tempo > 8) {
+      ritmo = tempo > 200 ? 0 : ritmo * 0.7 + 0.3 * andou * 16.7 / Math.max(tempo, 8);
+      pulo = Math.min(8, Math.max(1, Math.ceil(ritmo * custo / (AO_MESMO_TEMPO * 16.7 * 0.7) - 0.15)));   // usa até 70% do que o aparelho aguenta
+      ultimaVez = agora;
+    }
+    if (andou) { sentido = k > centro ? 1 : -1; centro = k; }
     abertos.forEach((_, j) => { if (!naJanela(j, FOLGA)) fechar(j); });
+    encher();
   }
   // Navegador sem createImageBitmap, ou página aberta direto do computador: usa a imagem comum
   function comoImagem(k) {
@@ -120,7 +151,7 @@
     if (!window.createImageBitmap || !window.fetch) { comoImagem(k); return; }
     fetch(arquivo(ordem[k]), { priority: k ? 'low' : 'high' })   // não atrasa as fotos dos produtos
       .then(r => { if (!r.ok) throw r.status; return r.blob(); })
-      .then(b => { arquivos[k] = b; if (naJanela(k)) abrir(k); })
+      .then(b => { arquivos[k] = b; if (naJanela(k)) encher(); })
       .catch(() => comoImagem(k));
   }
   let pedido = 0;
@@ -151,7 +182,7 @@
     c.sai = DURACAO;                             // já foi coberta (ou acabou o vídeo)
     c.parou = c.troca ? c.troca - PAUSA / 2 : c.sai;
   });
-  function quadro(c, t) {                        // número do quadro, com casas decimais; começa e termina suave
+  function quadro(c, t) {                        // posição na lista, com casas decimais; começa e termina suave
     const u = Math.min(1, Math.max(0, (t - c.entra) / (c.parou - c.entra)));
     return c.ini + (c.fim - c.ini) * (0.55 * u + 0.45 * u * u * (3 - 2 * u));
   }
@@ -160,12 +191,12 @@
   const estado = { t: 0, mistura: 1 };
   // Entre dois quadros, um se dissolve no outro. Com a rolagem parada, "mistura" vai a 0 e fica um quadro só, nítido.
   function imagem(f, x, y, w, h) {
-    f = Math.round(f / PASSO) + (f / PASSO - Math.round(f / PASSO)) * estado.mistura;
-    const a = Math.floor(f), k = posicao.get(a * PASSO);
+    f = Math.round(f) + (f - Math.round(f)) * estado.mistura;
+    const k = Math.floor(f);
     const img = maisProximo(k);
     if (!img) return;                            // nada desta cena chegou ainda: mantém o que está na tela
     ctx.drawImage(img, x, y, w, h);
-    const q = Math.min(1, Math.max(0, (f - a - 0.2) / 0.6)), prox = posicao.get((a + 1) * PASSO);
+    const q = Math.min(1, Math.max(0, (f - k - 0.2) / 0.6)), prox = k + 1;
     if (q > 0 && abertos[k] && abertos[prox]) {
       ctx.globalAlpha = q * q * (3 - 2 * q);
       ctx.drawImage(abertos[prox], x, y, w, h);
@@ -209,14 +240,15 @@
     let i = cenas.findIndex(c => t <= c.sai);
     if (i < 0) i = cenas.length - 1;
     const c = cenas[i], prox = cenas[i + 1];
-    let f = quadro(c, t);
+    let f = quadro(c, t), g = -1;                // g = quadro da outra cena, durante a troca
     if (prox && t > c.troca) {
       const p = (t - c.troca) / TRANSICAO, fProx = quadro(prox, t);
       transicao(f, fProx, p);
-      if (p >= 0.5) f = fProx;                   // texto troca no meio do efeito
+      g = fProx;
+      if (p >= 0.5) [f, g] = [g, f];             // texto troca no meio do efeito
     } else imagem(f, 0, 0, canvas.width, canvas.height);
-    const n = Math.round(f);
-    moverJanela(posicao.get(Math.round(f / PASSO) * PASSO));
+    const k = Math.round(f), n = Math.round(ordem[k]);
+    moverJanela(k, Math.round(g));
     etapas.forEach(el => { const [a, b] = faixa(el); el.classList.toggle('ativa', n >= a && n <= b); });
   }
 
@@ -227,7 +259,10 @@
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   // O vídeo termina 1 tela antes do fim da seção: essa última tela é quando o catálogo sobe por cima
-  const assentar = gsap.to(estado, { mistura: 0, duration: 0.25, delay: 0.08, paused: true, onUpdate: desenhar });
+  const assentar = gsap.to(estado, {
+    mistura: 0, duration: 0.25, delay: 0.08, paused: true, onUpdate: desenhar,
+    onComplete() { ritmo = 0; pulo = 1; encher(); },   // parou: abre o quadro exato e os vizinhos
+  });
   gsap.to(estado, {
     t: DURACAO,
     ease: 'none',
