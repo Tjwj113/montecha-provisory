@@ -58,7 +58,7 @@ ${previa ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Embalagem: ${e(p.nome)}">
 ${head}
-<link rel="stylesheet" href="../css/produto.css?v=20261223l">
+<link rel="stylesheet" href="../css/produto.css?v=20261223s">
 <script type="application/ld+json">
 ${JSON.stringify(breadcrumb, null, 2).replace(/</g, '\\u003c')}
 </script>
@@ -76,10 +76,13 @@ function apresentacao(p, informacaoNutricional) {
   const embalagem = `<img class="foto-principal" src="${foto('embalagem')}" alt="Embalagem: ${e(p.nome)}" width="640" height="800">`;
   return `<section class="apresentacao-produto" aria-labelledby="nome-produto">
   <div class="galeria-produto">
-    ${p.semAberto ? embalagem : `<button class="foto-troca" type="button" aria-pressed="false" aria-label="Ver ${e(p.nome)} fora da embalagem">
+    ${p.semAberto ? embalagem : `<div class="foto-troca">
+      <div class="fotos-trilho">
       ${embalagem}
       <img class="foto-aberta" src="${foto('aberto')}" alt="${e(p.nome)} fora da embalagem" width="640" height="800">
-    </button>`}
+      </div>
+      <button class="foto-botao" type="button" aria-pressed="false" aria-label="Ver ${e(p.nome)} fora da embalagem"></button>
+    </div>`}
   </div>
   <div class="apresentacao-texto">
     <h1 id="nome-produto">${e(p.nome)}</h1>
@@ -157,7 +160,7 @@ ${comum.menu}
 ${comum.rodape}
 ${comum.flutuante}
 ${comum.site}
-<script src="../js/pagina-produto.js?v=20261223m"></script>
+<script src="../js/pagina-produto.js?v=20261223s"></script>
 </body>
 </html>
 `;

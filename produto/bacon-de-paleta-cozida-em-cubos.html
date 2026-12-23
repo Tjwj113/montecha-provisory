@@ -23,13 +23,13 @@
 <link rel="apple-touch-icon" href="../img/icone-apple.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/pif5azx.css">
-<link rel="stylesheet" href="../css/estilo.css?v=20261223n">
+<link rel="stylesheet" href="../css/estilo.css?v=20261223s">
 <script>
   document.documentElement.classList.add(
     matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]sem-movimento/.test(location.search)
       ? 'sem-movimento' : 'js-anima');
 </script>
-<link rel="stylesheet" href="../css/produto.css?v=20261223l">
+<link rel="stylesheet" href="../css/produto.css?v=20261223s">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,10 +84,13 @@
 </nav>
   <section class="apresentacao-produto" aria-labelledby="nome-produto">
   <div class="galeria-produto">
-    <button class="foto-troca" type="button" aria-pressed="false" aria-label="Ver Bacon de Paleta Cozida em Cubos fora da embalagem">
+    <div class="foto-troca">
+      <div class="fotos-trilho">
       <img class="foto-principal" src="../img/produtos/paleta-cubos-1kg-embalagem.webp" alt="Embalagem: Bacon de Paleta Cozida em Cubos" width="640" height="800">
       <img class="foto-aberta" src="../img/produtos/paleta-cubos-1kg-aberto.webp" alt="Bacon de Paleta Cozida em Cubos fora da embalagem" width="640" height="800">
-    </button>
+      </div>
+      <button class="foto-botao" type="button" aria-pressed="false" aria-label="Ver Bacon de Paleta Cozida em Cubos fora da embalagem"></button>
+    </div>
   </div>
   <div class="apresentacao-texto">
     <h1 id="nome-produto">Bacon de Paleta Cozida em Cubos</h1>
@@ -150,9 +153,11 @@
   <div class="grade-produtos">
     <article class="produto revelar" data-familia="fatiados">
       <figure class="produto-foto">
+        <div class="fotos-trilho">
         <img class="embalagem" src="../img/produtos/paleta-fatiado-1kg-embalagem.webp" alt="Embalagem: Bacon de Paleta Cozida Fatiado" width="640" height="800" loading="lazy">
         
         <img class="aberto" src="../img/produtos/paleta-fatiado-1kg-aberto.webp" alt="Bacon de Paleta Cozida Fatiado fora da embalagem" width="640" height="800" loading="lazy">
+        </div>
       </figure>
       <div class="produto-corpo">
         <span class="produto-familia">Fatiados e cubos</span>
@@ -164,9 +169,11 @@
 
     <article class="produto revelar" data-familia="fatiados">
       <figure class="produto-foto">
+        <div class="fotos-trilho">
         <img class="embalagem" src="../img/produtos/papada-fatiada-1kg-embalagem.webp" alt="Embalagem: Papada Temperada Fatiada" width="640" height="800" loading="lazy">
         
         <img class="aberto" src="../img/produtos/papada-fatiada-1kg-aberto.webp" alt="Papada Temperada Fatiada fora da embalagem" width="640" height="800" loading="lazy">
+        </div>
       </figure>
       <div class="produto-corpo">
         <span class="produto-familia">Fatiados e cubos</span>
@@ -178,9 +185,11 @@
 
     <article class="produto revelar" data-familia="fatiados">
       <figure class="produto-foto">
+        <div class="fotos-trilho">
         <img class="embalagem" src="../img/produtos/bacon-cubos-200g-embalagem.webp" alt="Embalagem: Bacon em Cubos" width="640" height="800" loading="lazy">
         
         <img class="aberto" src="../img/produtos/bacon-cubos-200g-aberto.webp" alt="Bacon em Cubos fora da embalagem" width="640" height="800" loading="lazy">
+        </div>
       </figure>
       <div class="produto-corpo">
         <span class="produto-familia">Fatiados e cubos</span>
@@ -192,6 +201,7 @@
 
     <article class="produto revelar" data-familia="embutidos">
       <figure class="produto-foto">
+        
         <img class="embalagem" src="../img/produtos/calabresa-embalagem.webp" alt="Embalagem: Linguiça Tipo Calabresa" width="640" height="800" loading="lazy">
         
       </figure>
@@ -248,7 +258,7 @@
   <img src="../img/mascote-cabeca.webp" alt="" width="56" height="56">
   <span><small>Pedidos</small><span>Fale com nossa equipe</span></span>
 </a>
-<script src="../js/site.js?v=20261223n"></script>
-<script src="../js/pagina-produto.js?v=20261223m"></script>
+<script src="../js/site.js?v=20261223s"></script>
+<script src="../js/pagina-produto.js?v=20261223s"></script>
 </body>
 </html>

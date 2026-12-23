@@ -186,6 +186,62 @@ function observarRevelar(raiz = document) {
 }
 observarRevelar();
 
+// ---- Carrossel das fotos de produto (só no celular; o arrasto é do próprio navegador) ----
+// Sem fim: as duas fotos são repetidas dos dois lados e, com a foto parada, o trilho volta
+// sem ninguém notar para o par do meio. Assim sempre há foto para os dois lados.
+const PARES_DO_LADO = 2;
+const larguraFoto = trilho => trilho.scrollWidth / trilho.querySelectorAll('img').length;
+const posicaoFoto = trilho => Math.round(trilho.scrollLeft / larguraFoto(trilho));
+function centralizarFotos(trilho) {
+  if (!trilho.clientWidth) return;
+  const alvo = PARES_DO_LADO * 2 + posicaoFoto(trilho) % 2;
+  if (posicaoFoto(trilho) !== alvo) trilho.scrollLeft = alvo * larguraFoto(trilho);
+}
+function prepararCarrossel(raiz = document) {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  raiz.querySelectorAll('.fotos-trilho:not(.pronto)').forEach(trilho => {
+    const fotos = [...trilho.querySelectorAll('img')];
+    const copias = () => Array.from({ length: PARES_DO_LADO }, () => fotos.map(foto => {
+      const copia = foto.cloneNode();
+      copia.alt = '';
+      copia.setAttribute('aria-hidden', 'true');
+      return copia;
+    })).flat();
+    trilho.prepend(...copias());
+    trilho.append(...copias());
+    trilho.classList.add('pronto');
+    let dedo = false, espera;
+    const agendar = () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => { if (!dedo) centralizarFotos(trilho); }, 180);
+    };
+    trilho.addEventListener('touchstart', () => { dedo = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(tipo => trilho.addEventListener(tipo, () => { dedo = false; agendar(); }, { passive: true }));
+    trilho.addEventListener('scroll', () => {
+      marcarFoto(trilho.parentElement, posicaoFoto(trilho) % 2 === 1);
+      agendar();
+    }, { passive: true });
+    // Ao aparecer na tela (inclusive depois de um filtro), começa no par do meio
+    new IntersectionObserver(([item]) => { if (item.isIntersecting && !dedo) agendar(); }).observe(trilho);
+    centralizarFotos(trilho);
+  });
+}
+function marcarFoto(caixa, segunda) {
+  caixa.classList.toggle('na-segunda', segunda);
+  caixa.querySelector('.foto-botao')?.setAttribute('aria-pressed', String(segunda));
+}
+// No celular a foto fica por cima do link do cartão: tocar nela abre o produto
+document.addEventListener('click', evento => {
+  evento.target.closest?.('.produto .fotos-trilho')?.closest('.produto').querySelector('h3 a').click();
+});
+// Quando a primeira foto carrega, busca as outras, para nenhuma aparecer em branco no arrasto
+function buscarOutrasFotos(img) {
+  if (img.matches?.('.fotos-trilho .embalagem')) img.parentElement.querySelectorAll('img[loading="lazy"]').forEach(foto => { foto.loading = 'eager'; });
+}
+document.addEventListener('load', evento => buscarOutrasFotos(evento.target), true);
+prepararCarrossel();
+document.querySelectorAll('.fotos-trilho .embalagem').forEach(img => { if (img.complete && img.naturalWidth) buscarOutrasFotos(img); });
+
 // ---- Link para uma seção vindo de outra página (ex.: index.html#como-pedir) ----
 // O navegador pula antes das fontes e da animação acertarem a altura da página,
 // então a seção "anda". Quando tudo carrega, pulamos de novo — se a pessoa ainda não rolou.

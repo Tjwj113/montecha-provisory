@@ -1,9 +1,16 @@
-// O mouse troca a foto pelo CSS. Toque e teclado alternam a mesma foto.
+// Computador: o mouse troca a foto pelo CSS e o teclado usa o botão.
+// Celular: arrastar troca (js/site.js); tocar na foto também.
 const trocaFoto = document.querySelector('.foto-troca');
 if (trocaFoto) {
+  const trilho = trocaFoto.querySelector('.fotos-trilho');
   trocaFoto.addEventListener('click', evento => {
-    if (evento.detail && matchMedia('(hover: hover)').matches && evento.pointerType !== 'touch') return;
-    trocaFoto.setAttribute('aria-pressed', String(trocaFoto.getAttribute('aria-pressed') !== 'true'));
+    const segunda = !trocaFoto.classList.contains('na-segunda');
+    if (matchMedia('(pointer: coarse)').matches) {
+      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      trilho.scrollBy({ left: larguraFoto(trilho), behavior: semMovimento ? 'instant' : 'smooth' });
+    } else if (!evento.detail) {   // detail 0 = teclado
+      marcarFoto(trocaFoto, segunda);
+    }
   });
 }
 

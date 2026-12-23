@@ -23,13 +23,13 @@
 <link rel="apple-touch-icon" href="../img/icone-apple.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/pif5azx.css">
-<link rel="stylesheet" href="../css/estilo.css?v=20261223n">
+<link rel="stylesheet" href="../css/estilo.css?v=20261223s">
 <script>
   document.documentElement.classList.add(
     matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]sem-movimento/.test(location.search)
       ? 'sem-movimento' : 'js-anima');
 </script>
-<link rel="stylesheet" href="../css/produto.css?v=20261223l">
+<link rel="stylesheet" href="../css/produto.css?v=20261223s">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,10 +84,13 @@
 </nav>
   <section class="apresentacao-produto" aria-labelledby="nome-produto">
   <div class="galeria-produto">
-    <button class="foto-troca" type="button" aria-pressed="false" aria-label="Ver Salaminho Maria Rosa fora da embalagem">
+    <div class="foto-troca">
+      <div class="fotos-trilho">
       <img class="foto-principal" src="../img/produtos/salaminho-embalagem.webp" alt="Embalagem: Salaminho Maria Rosa" width="640" height="800">
       <img class="foto-aberta" src="../img/produtos/salaminho-aberto.webp" alt="Salaminho Maria Rosa fora da embalagem" width="640" height="800">
-    </button>
+      </div>
+      <button class="foto-botao" type="button" aria-pressed="false" aria-label="Ver Salaminho Maria Rosa fora da embalagem"></button>
+    </div>
   </div>
   <div class="apresentacao-texto">
     <h1 id="nome-produto">Salaminho Maria Rosa</h1>
@@ -174,6 +177,7 @@
   <div class="grade-produtos">
     <article class="produto revelar" data-familia="embutidos">
       <figure class="produto-foto">
+        
         <img class="embalagem" src="../img/produtos/calabresa-embalagem.webp" alt="Embalagem: Linguiça Tipo Calabresa" width="640" height="800" loading="lazy">
         
       </figure>
@@ -187,9 +191,11 @@
 
     <article class="produto revelar" data-familia="cozidos">
       <figure class="produto-foto">
+        <div class="fotos-trilho">
         <img class="embalagem" src="../img/produtos/carne-suina-cubos-1kg-embalagem.webp" alt="Embalagem: Carne Suína Temperada em Cubos" width="640" height="800" loading="lazy">
         
         <img class="aberto" src="../img/produtos/carne-suina-cubos-1kg-aberto.webp" alt="Carne Suína Temperada em Cubos fora da embalagem" width="640" height="800" loading="lazy">
+        </div>
       </figure>
       <div class="produto-corpo">
         <span class="produto-familia">Cozidos</span>
@@ -201,9 +207,11 @@
 
     <article class="produto revelar" data-familia="peca">
       <figure class="produto-foto">
+        <div class="fotos-trilho">
         <img class="embalagem" src="../img/produtos/bacon-manta-embalagem.webp" alt="Embalagem: Bacon Manta" width="640" height="800" loading="lazy">
         
         <img class="aberto" src="../img/produtos/bacon-manta-aberto.webp" alt="Bacon Manta fora da embalagem" width="640" height="800" loading="lazy">
+        </div>
       </figure>
       <div class="produto-corpo">
         <span class="produto-familia">Bacon em peça</span>
@@ -215,9 +223,11 @@
 
     <article class="produto revelar" data-familia="peca">
       <figure class="produto-foto">
+        <div class="fotos-trilho">
         <img class="embalagem" src="../img/produtos/bacon-paleta-peca-embalagem.webp" alt="Embalagem: Bacon de Paleta Cozida" width="640" height="800" loading="lazy">
         
         <img class="aberto" src="../img/produtos/bacon-paleta-peca-aberto.webp" alt="Bacon de Paleta Cozida fora da embalagem" width="640" height="800" loading="lazy">
+        </div>
       </figure>
       <div class="produto-corpo">
         <span class="produto-familia">Bacon em peça</span>
@@ -272,7 +282,7 @@
   <img src="../img/mascote-cabeca.webp" alt="" width="56" height="56">
   <span><small>Pedidos</small><span>Fale com nossa equipe</span></span>
 </a>
-<script src="../js/site.js?v=20261223n"></script>
-<script src="../js/pagina-produto.js?v=20261223m"></script>
+<script src="../js/site.js?v=20261223s"></script>
+<script src="../js/pagina-produto.js?v=20261223s"></script>
 </body>
 </html>

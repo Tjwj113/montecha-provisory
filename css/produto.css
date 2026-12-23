@@ -11,14 +11,21 @@
 .apresentacao-produto { display: grid; gap: clamp(24px, 3vw, 36px); align-items: start; }
 .galeria-produto, .apresentacao-texto { min-width: 0; }
 .foto-principal { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--borda); object-fit: contain; background: var(--cartao); }
-.foto-troca { display: block; position: relative; width: 100%; padding: 0; border: 0; border-radius: var(--borda); background: var(--cartao); overflow: hidden; cursor: pointer; }
-.foto-troca:focus-visible { outline: 3px solid var(--vinho); outline-offset: 3px; }
+.foto-troca { display: block; position: relative; width: 100%; border-radius: var(--borda); background: var(--cartao); overflow: hidden; }
+/* Computador: o botão cobre a foto toda e serve ao teclado. No celular ele some: a foto troca com o dedo. */
+.foto-botao { display: block; position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.foto-troca:has(.foto-botao:focus-visible) { outline: 3px solid var(--vinho); outline-offset: 3px; }
 .foto-aberta { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.04); transition: opacity .45s, transform .6s; }
-.foto-troca[aria-pressed="true"] .foto-aberta { opacity: 1; transform: none; }
-@media (hover: hover) {
+.foto-troca.na-segunda .foto-aberta { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
   .foto-troca:hover .foto-aberta { opacity: 1; transform: none; }
 }
 .sem-movimento .foto-aberta { transition: none; }
+/* Celular: as fotos ficam lado a lado no trilho (css/estilo.css) */
+@media (pointer: coarse) {
+  .foto-troca .foto-aberta { position: static; height: auto; opacity: 1; transform: none; transition: none; }
+  .foto-botao { display: none; }
+}
 .apresentacao-texto h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 0; overflow-wrap: anywhere; }
 .ficha-grade { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0; }
 .ficha-grade + h3 { margin-top: 28px; }
@@ -53,7 +60,7 @@
   .apresentacao-produto { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; }
   .galeria-produto { position: relative; min-height: 420px; }
   .galeria-produto > .foto-troca, .galeria-produto > .foto-principal { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .galeria-produto .foto-principal { height: 100%; }
+  .galeria-produto .foto-principal, .galeria-produto .foto-aberta { height: 100%; }
   .apresentacao-texto, .nutricional, .nutricional-caixa { display: flex; flex-direction: column; }
   .nutricional, .nutricional-caixa, .nutricional table { flex: 1; }
 }

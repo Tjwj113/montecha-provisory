@@ -44,9 +44,11 @@ function cartaoProduto(p, raiz = '') {
   return `
     <article class="produto revelar" data-familia="${e(p.familia)}">
       <figure class="produto-foto">
+        ${p.semAberto ? '' : '<div class="fotos-trilho">'}
         <img class="embalagem" src="${e(raiz)}img/produtos/${e(p.foto)}-embalagem.webp" alt="Embalagem: ${e(p.nome)}" width="640" height="800" loading="lazy">
         ${p.semAberto ? '' : `
-        <img class="aberto" src="${e(raiz)}img/produtos/${e(p.foto)}-aberto.webp" alt="${e(p.nome)} fora da embalagem" width="640" height="800" loading="lazy">`}
+        <img class="aberto" src="${e(raiz)}img/produtos/${e(p.foto)}-aberto.webp" alt="${e(p.nome)} fora da embalagem" width="640" height="800" loading="lazy">
+        </div>`}
       </figure>
       <div class="produto-corpo">
         <span class="produto-familia">${e(FAMILIAS[p.familia])}</span>

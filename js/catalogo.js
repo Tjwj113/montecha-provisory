@@ -11,6 +11,7 @@
   grade.innerHTML = lista.map(p => cartaoProduto(p, '')).join('');
 
   observarRevelar(grade);
+  prepararCarrossel(grade);
 
   // Filtros (só na página de produtos)
   if (!barraFiltros) return;

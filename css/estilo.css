@@ -390,10 +390,21 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .produto-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s, transform .6s; }
 .produto-foto .aberto { opacity: 0; transform: scale(1.04); }
 /* Efeitos de "passar o mouse" só em aparelhos com mouse (no celular o toque fica "preso") */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .produto:hover, .js-anima .produto.revelar.visivel:hover { box-shadow: var(--sombra); transform: translateY(-3px); }
   .produto:hover .aberto { opacity: 1; transform: none; }
   .produto:hover .embalagem:not(:last-child) { opacity: 0; }   /* só some se houver a foto "aberto" depois dela (a calabresa não tem) */
+}
+/* Carrossel das fotos (embalagem / produto aberto): só no celular. No computador, o trilho não interfere em nada. */
+.fotos-trilho { display: contents; }
+@media (pointer: coarse) {
+  .fotos-trilho {
+    display: flex; position: relative; z-index: 1; width: 100%; height: 100%;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .fotos-trilho::-webkit-scrollbar { display: none; }
+  .fotos-trilho img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .produto-foto .fotos-trilho img { position: static; opacity: 1; transform: none; transition: none; }
 }
 .produto h3 a { color: inherit; text-decoration: none; }
 .produto h3 a::after { content: ""; position: absolute; inset: 0; cursor: pointer; }
