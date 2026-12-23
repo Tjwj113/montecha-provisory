@@ -103,8 +103,7 @@ const ICONE_WHATS = `<svg class="icone-whats" viewBox="0 0 24 24" aria-hidden="t
 
 escolha.innerHTML = `<p class="escolha-titulo">Com quem você quer falar?</p>` + CONFIG.vendedores.map((v, i) => `
   <div class="escolha-cartao">
-    <strong>${v.nome}</strong>
-    <span class="escolha-papel">${v.papel}</span>
+    <p class="escolha-nome"><strong>${v.nome}</strong> <span class="escolha-papel">– ${v.papel}</span></p>
     <a class="escolha-numero" data-escolha="${i}" href="https://wa.me/${v.numero}" target="_blank" rel="noopener">${ICONE_WHATS}<span>${v.telefone}</span></a>
   </div>`).join('');
 document.body.appendChild(escolha);
