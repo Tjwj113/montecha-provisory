@@ -5,18 +5,18 @@
    ========================================================== */
 
 const FAMILIAS = {
-  peca:      'Bacon em peças',
+  peca:      'Bacon em peça',
   fatiados:  'Fatiados e cubos',
   embutidos: 'Embutidos',
   cozidos:   'Cozidos',
 };
 
 const PRODUTOS = [
-  { nome: 'Bacon Manta', familia: 'peca', foto: 'bacon-manta', formatos: ['Peças'],
+  { nome: 'Bacon Manta', familia: 'peca', foto: 'bacon-manta', formatos: ['Peça'],
     desc: 'Bacon defumado em manta inteira, para fatiar do jeito que o seu cliente preferir.' },
-  { nome: 'Bacon de Paleta Cozida', familia: 'peca', foto: 'bacon-paleta-peca', formatos: ['Peças'],
-    desc: 'Paleta suína cozida e defumada, em peças.' },
-  { nome: 'Bacon Triângulo', familia: 'peca', foto: 'bacon-triangulo', formatos: ['Peças'],
+  { nome: 'Bacon de Paleta Cozida', familia: 'peca', foto: 'bacon-paleta-peca', formatos: ['Peça'],
+    desc: 'Paleta suína cozida e defumada, em peça.' },
+  { nome: 'Bacon Triângulo', familia: 'peca', foto: 'bacon-triangulo', formatos: ['Peça'],
     desc: 'Corte triangular defumado, muito usado em feijão, tropeiro e caldos.' },
   { nome: 'Bacon em Cubos', familia: 'fatiados', foto: 'bacon-cubos-200g', formatos: ['200 g'],
     desc: 'Pronto para usar, direto na panela. Tamanho ideal para a gôndola.' },
@@ -29,7 +29,7 @@ const PRODUTOS = [
   { nome: 'Linguiça Tipo Calabresa', familia: 'embutidos', foto: 'calabresa', semAberto: true, formatos: ['2,5 kg'],
     desc: 'Cozida e defumada. Clássica na pizza, no lanche e no petisco.' },
   { nome: 'Salaminho Maria Rosa', familia: 'embutidos', foto: 'salaminho', formatos: ['1 kg a vácuo', '5 kg a granel'],
-    desc: 'Embutido cozido estilo calabresa, em peças longas enroladas.' },
+    desc: 'Embutido cozido estilo calabresa, em peça longa enrolada.' },
   { nome: 'Carne Suína Temperada em Cubos', familia: 'cozidos', foto: 'carne-suina-cubos-1kg', formatos: ['1 kg'],
     desc: 'Carne suína sem osso, temperada e cozida, com sabor defumado.' },
 ];
