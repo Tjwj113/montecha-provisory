@@ -538,11 +538,10 @@ html:has(.whats-flutuante.aberto) .pular-animacao, html:has(.menu.aberto) .pular
 .pendente { font-style: italic; opacity: .6; }
 
 /* ---------- Escolha do vendedor (cartões que sobem acima do botão "Pedidos") ---------- */
-.whats-flutuante.aberto::after {                 /* "×" para fechar */
-  content: "×"; position: absolute; top: -8px; left: -8px;
+.whats-flutuante.aberto::after {                 /* X para fechar: desenhado, porque a letra "×" sai do centro conforme a fonte */
+  content: ""; position: absolute; top: -8px; left: -8px;
   width: 26px; height: 26px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--vinho); color: #fff; font-size: 18px; font-weight: 700; line-height: 1;
+  background: var(--vinho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.25 1.25l7.5 7.5m0-7.5l-7.5 7.5' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
 }
 .escolha {
   position: fixed; right: 18px; bottom: 100px; z-index: 70;
