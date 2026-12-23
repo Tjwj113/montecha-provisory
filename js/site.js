@@ -126,7 +126,7 @@ function abrirEscolha(mensagem, origem, peloTeclado = false) {
   escolha.querySelectorAll('[data-escolha]').forEach(a => {
     const v = CONFIG.vendedores[+a.dataset.escolha];
     // Cada vendedor tem a sua mensagem (Mayara: pedido; Clayton: revenda). Sem ela, usa a do botão.
-    const texto = v.mensagem || mensagem;
+    const texto = origem.hasAttribute('data-whats-produto') ? mensagem : (v.mensagem || mensagem);
     a.href = linkWhats(texto, v);
     a.setAttribute('aria-label', `Chamar ${v.nome} no WhatsApp: ${v.telefone}`);
   });

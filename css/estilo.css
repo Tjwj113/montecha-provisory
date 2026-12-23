@@ -378,7 +378,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .filtro[aria-pressed="true"] { background: var(--vinho); color: #fff; border-color: var(--vinho); }
 .grade-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
 .produto {
-  display: flex; flex-direction: column;
+  position: relative; display: flex; flex-direction: column;
   background: #fff; border-radius: var(--borda); overflow: hidden;
   border: 1px solid rgba(107, 38, 59, .08);
   transition: box-shadow .25s, transform .25s;
@@ -389,17 +389,16 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .produto-foto { position: relative; margin: 0; aspect-ratio: 4 / 5; background: var(--cartao); }
 .produto-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s, transform .6s; }
 .produto-foto .aberto { opacity: 0; transform: scale(1.04); }
-.produto-foto.mostrar .aberto { opacity: 1; transform: none; }
-.produto-foto.mostrar .embalagem { opacity: 0; }
 /* Efeitos de "passar o mouse" só em aparelhos com mouse (no celular o toque fica "preso") */
 @media (hover: hover) {
   .produto:hover, .js-anima .produto.revelar.visivel:hover { box-shadow: var(--sombra); transform: translateY(-3px); }
   .produto:hover .aberto { opacity: 1; transform: none; }
   .produto:hover .embalagem:not(:last-child) { opacity: 0; }   /* só some se houver a foto "aberto" depois dela (a calabresa não tem) */
 }
-/* Botão invisível por cima da foto: troca a imagem no toque e no teclado */
-.ver-aberto { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.ver-aberto:focus-visible { outline: 3px solid var(--vinho); outline-offset: -6px; }
+.produto h3 a { color: inherit; text-decoration: none; }
+.produto h3 a::after { content: ""; position: absolute; inset: 0; cursor: pointer; }
+.produto h3 a:focus-visible { outline: none; }
+.produto h3 a:focus-visible::after { outline: 3px solid var(--vinho); outline-offset: -5px; border-radius: var(--borda); }
 .produto-corpo { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
 .produto-familia { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--crosta-texto); margin-bottom: 6px; }
 .produto h3 { margin-bottom: 8px; }

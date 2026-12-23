@@ -1,0 +1,711 @@
+{
+  "bacon-manta": {
+    "apresentacoes": [
+      {
+        "nome": "Peça",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "bacon-de-paleta-cozida": {
+    "apresentacoes": [
+      {
+        "nome": "Peça",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "bacon-triangulo": {
+    "apresentacoes": [
+      {
+        "nome": "Peça",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "bacon-em-cubos": {
+    "apresentacoes": [
+      {
+        "nome": "200 g",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "bacon-de-paleta-cozida-em-cubos": {
+    "apresentacoes": [
+      {
+        "nome": "1 kg",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "bacon-de-paleta-cozida-fatiado": {
+    "apresentacoes": [
+      {
+        "nome": "1 kg",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "papada-temperada-fatiada": {
+    "apresentacoes": [
+      {
+        "nome": "1 kg",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "linguica-tipo-calabresa": {
+    "apresentacoes": [
+      {
+        "nome": "2,5 kg",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "salaminho-maria-rosa": {
+    "apresentacoes": [
+      {
+        "nome": "1 kg a vácuo",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      },
+      {
+        "nome": "5 kg a granel",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  },
+  "carne-suina-temperada-em-cubos": {
+    "apresentacoes": [
+      {
+        "nome": "1 kg",
+        "codigo": "",
+        "dun": "",
+        "ean": "",
+        "pesoCaixa": "",
+        "unidadesCaixa": "",
+        "validade": ""
+      }
+    ],
+    "nutricional": {
+      "porcao": "",
+      "medidaCaseira": "",
+      "porcoesEmbalagem": "",
+      "linhas": {
+        "valorEnergetico": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "carboidratos": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "acucaresAdicionados": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "proteinas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTotais": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasSaturadas": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "gordurasTrans": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "fibrasAlimentares": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        },
+        "sodio": {
+          "g100": "",
+          "porcao": "",
+          "vd": ""
+        }
+      }
+    }
+  }
+}

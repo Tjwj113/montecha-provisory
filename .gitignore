@@ -27,3 +27,6 @@ __MACOSX/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Arquivos temporários do Python
+__pycache__/
